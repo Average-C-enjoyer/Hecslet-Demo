@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='orders.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Добавление заказа</h1>
+
+    <form method="POST" action="/add_order">
+        <input type="number" name="user_id" placeholder="ID пользователя" required>
+        <input type="text" name="product" placeholder="Название товара" required>
+        <button type="submit">Добавить заказ</button>
+    </form>
+
+    <h2>Список заказов</h2>
+
+    <ul class="orders-list">
+        {% for order in orders %}
+            <li>
+                <span class="user">{{ order[0] }}</span> →
+                <span class="product">{{ order[1] }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
